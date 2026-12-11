@@ -180,6 +180,12 @@ describe("events and registrations", () => {
         assert.equal((await api("GET", `/events/${eventId}`, { token: organizer })).status, 404);
     });
 
+    test("the root address says the API is running", async () => {
+        const { status, body } = await api("GET", "/");
+        assert.equal(status, 200);
+        assert.match(body.data.documentation, /#readme$/);
+    });
+
     test("unknown routes return 404", async () => {
         assert.equal((await api("GET", "/nope")).status, 404);
     });

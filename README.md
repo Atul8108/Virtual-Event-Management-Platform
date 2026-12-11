@@ -4,6 +4,8 @@ A REST API for running virtual events. Organizers schedule and manage events; at
 
 Built with **Node.js**, **Express 5** and **TypeScript**. Data is held in memory, so **everything is reset when the server restarts**.
 
+**Live demo:** https://virtual-event-management-platform-w5wd.onrender.com (free hosting: the first request after a quiet period can take about a minute)
+
 ## Contents
 
 - [Features](#features)
@@ -50,8 +52,8 @@ Built with **Node.js**, **Express 5** and **TypeScript**. Data is held in memory
 ### Installation
 
 ```bash
-git clone https://github.com/<your-username>/virtual-event-management.git
-cd virtual-event-management
+git clone https://github.com/Atul8108/Virtual-Event-Management-Platform.git
+cd Virtual-Event-Management-Platform
 npm install
 cp .env.example .env
 ```
@@ -159,6 +161,7 @@ curl http://localhost:3000/events/$EVENT_ID/participants -H "Authorization: Bear
 
 | Method | Path | Access | Description | Success |
 |---|---|---|---|---|
+| GET | `/` | public | Confirms the API is running | 200 |
 | POST | `/register` | public | Create an account | 201 |
 | POST | `/login` | public | Get a token | 200 |
 | GET | `/me` | any user | Own profile | 200 |
@@ -172,7 +175,7 @@ curl http://localhost:3000/events/$EVENT_ID/participants -H "Authorization: Bear
 | DELETE | `/events/:id/register` | attendee | Cancel a registration | 200 |
 | GET | `/events/registrations` | attendee | Events you are registered for | 200 |
 
-Every endpoint except `/register` and `/login` needs the header `Authorization: Bearer <token>`.
+Every endpoint except `/`, `/register` and `/login` needs the header `Authorization: Bearer <token>`.
 
 ### Request bodies
 
